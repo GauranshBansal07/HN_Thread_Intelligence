@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -6,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from openai import OpenAI
 
 SAMBA_CLIENT = OpenAI(
-    api_key="YOUR_API_KEY",
+    api_key=os.environ.get("SAMBANOVA_API_KEY", "YOUR_API_KEY"),
     base_url="https://api.sambanova.ai/v1",
 )
 SAMBA_MODEL = "Meta-Llama-3.3-70B-Instruct"
